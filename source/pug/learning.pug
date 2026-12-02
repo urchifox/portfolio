@@ -13,7 +13,7 @@ section#learning(class="main__section section")
               time(datetime=course.dateEnd.datetime)= course.dateEnd.string
             p(class="course-card__text")= course.description
             div(class="course-card__buttons-wrapper")
-              a(class="course-card__button", id=`link-${course.certificate.name}`, href=`./images/${course.certificate.name}@1x.png`, aria-haspopup="dialog", aria-controls=course.certificate.name data-modal-id=course.certificate.name)
+              a(class="course-card__button", id=`link-${course.certificate.name}`, href=`./images/${course.certificate.name}@1x.jpg`, aria-haspopup="dialog", aria-controls=course.certificate.name data-modal-id=course.certificate.name)
                 span(class="button button--icon-certificate", aria-hidden="true")
                 span(class="course-card__button-text") Certificate
               a(class="course-card__button", href=`#${course.diploma}`)
@@ -29,8 +29,8 @@ section#learning(class="main__section section")
                   picture
                     source(type="image/webp", srcset=`./images/${course.certificate.name}@1x.webp 1x,
                               ./images/${course.certificate.name}@2x.webp 2x`, width="922", height="1296")
-                    img(class="modal__picture", loading="lazy", src=`./images/${course.certificate.name}@1x.png`, srcset=`./images/${course.certificate.name}@1x.png 1x,
-                              ./images/${course.certificate.name}@2x.png 2x`, width="922", height="1296", alt=course.certificate.text)
+                    img(class="modal__picture", loading="lazy", src=`./images/${course.certificate.name}@1x.jpg`, srcset=`./images/${course.certificate.name}@1x.jpg 1x,
+                              ./images/${course.certificate.name}@2x.jpg 2x`, width="922", height="1296", alt=course.certificate.text)
                 button(class="modal__button", type="button")
                   span(class="button button--icon-close", aria-hidden="true")
                   span(class="visually-hidden") Close window
@@ -54,7 +54,7 @@ section#learning(class="main__section section")
 
     div(class="subsection__caption-wrapper container")
       p(class="subsection__caption") Also completed 81% of HTML Academy interactive tasks
-      a#link-training(class="subsection__button button button--icon-certificate", href="./images/certificate-trainings@1x.png", aria-haspopup="dialog", aria-controls="certificate-trainings", data-modal-id="certificate-trainings")
+      a#link-training(class="subsection__button button button--icon-certificate", href="./images/certificate-trainings@1x.jpg", aria-haspopup="dialog", aria-controls="certificate-trainings", data-modal-id="certificate-trainings")
         span(class="visually-hidden") View progress
     dialog#certificate-trainings(class="modal")
       div(class="modal__wrapper")
@@ -63,7 +63,7 @@ section#learning(class="main__section section")
           picture
             source(type="image/webp", srcset=`./images/certificate-trainings@1x.webp 1x,
                       ./images/certificate-trainings@2x.webp 2x`, width="820", height="740")
-            img(class="modal__picture", loading="lazy", src="./images/certificate-trainings@1x.png", srcset=`./images/certificate-trainings@1x.jpg 1x,
+            img(class="modal__picture", loading="lazy", src="./images/certificate-trainings@1x.jpg", srcset=`./images/certificate-trainings@1x.jpg 1x,
                       ./images/certificate-trainings@2x.jpg 2x`, width="820", height="740", alt="HTML Academy training progress for Katherine Evtukhova: 1183 of 1505 tasks completed")
         button(class="modal__button", type="button")
           span(class="button button--icon-close", aria-hidden="true")
