@@ -23,6 +23,7 @@ const { src, dest, watch, series, parallel } = gulp;
 const sass = gulpSass(dartSass);
 const PATH_TO_SOURCE = './source/';
 const PATH_TO_DIST = './build/';
+const PATH_TO_CACHE = './.cache/';
 const PATH_TO_RAW = './raw/';
 const PATHS_TO_STATIC = [
   `${PATH_TO_SOURCE}fonts/**/*.{woff2,woff}`,
@@ -45,17 +46,18 @@ export function processMarkup () {
 }
 
 export async function compilePug() {
-  const { sections } = await import(`${PATH_TO_DIST}data/sections.js`);
-  const { contacts } = await import(`${PATH_TO_DIST}data/contacts.js`);
-  const { skills } = await import(`${PATH_TO_DIST}data/skills.js`);
-  const { work } = await import(`${PATH_TO_DIST}data/work.js`);
-  const { projects, projectType, stackName } = await import(`${PATH_TO_DIST}data/projects.js`);
-  const { courses, practices } = await import(`${PATH_TO_DIST}data/learning.js`);
-  const { sideSkills, softSkills } = await import(`${PATH_TO_DIST}data/additions.js`);
+  const bust = `?t=${Date.now()}`;
+  const { sections } = await import(`${PATH_TO_CACHE}data/sections.js${bust}`);
+  const { contacts } = await import(`${PATH_TO_CACHE}data/contacts.js${bust}`);
+  const { skills } = await import(`${PATH_TO_CACHE}data/skills.js${bust}`);
+  const { work } = await import(`${PATH_TO_CACHE}data/work.js${bust}`);
+  const { projects, projectType, stackName } = await import(`${PATH_TO_CACHE}data/projects.js${bust}`);
+  const { courses, practices } = await import(`${PATH_TO_CACHE}data/learning.js${bust}`);
+  const { sideSkills, softSkills } = await import(`${PATH_TO_CACHE}data/additions.js${bust}`);
 
   return src(`${PATH_TO_SOURCE}pug/index.pug`)
     .pipe(pug({
-      pretty: true,
+      pretty: isDevelopment,
       locals: {
         sections,
         contacts,
@@ -70,7 +72,8 @@ export async function compilePug() {
         softSkills,
       },
     }))
-    .pipe(dest(PATH_TO_DIST));
+    .pipe(dest(PATH_TO_DIST))
+    .pipe(server.stream());
 }
 
 export function lintBem () {
@@ -94,13 +97,12 @@ export function processStyles () {
 export function processScripts () {
   const gulpEsbuild = createGulpEsbuild({ incremental: isDevelopment });
 
-  return src(`${PATH_TO_SOURCE}scripts/*.{js,ts}`)
+  return src(`${PATH_TO_SOURCE}scripts/index.ts`)
     .pipe(gulpEsbuild({
       tsconfig: 'tsconfig.json',
       loader: { '.ts': 'ts' },
       bundle: true,
-      format: 'esm',
-      // splitting: true,
+      format: 'iife',
       platform: 'browser',
       minify: !isDevelopment,
       sourcemap: isDevelopment,
@@ -119,14 +121,12 @@ export function processData () {
       loader: { '.ts': 'ts' },
       bundle: true,
       format: 'esm',
-      // splitting: true,
-      platform: 'browser',
-      minify: !isDevelopment,
-      sourcemap: isDevelopment,
+      platform: 'neutral',
+      minify: false,
+      sourcemap: false,
       target: browserslistToEsbuild(),
     }))
-    .pipe(dest(`${PATH_TO_DIST}data`))
-    .pipe(server.stream());
+    .pipe(dest(`${PATH_TO_CACHE}data`));
 }
 
 export function optimizeRaster () {
@@ -202,7 +202,7 @@ export function startServer () {
   watch(`${PATH_TO_SOURCE}pug/**/*.pug`, compilePug);
   watch(`${PATH_TO_SOURCE}**/*.{html,njk}`, series(processMarkup));
   watch(`${PATH_TO_SOURCE}styles/**/*.scss`, series(processStyles));
-  watch(`${PATH_TO_SOURCE}data/**/*.{js,ts}`, series(processData));
+  watch(`${PATH_TO_SOURCE}data/**/*.{js,ts}`, series(processData, compilePug));
   watch(`${PATH_TO_SOURCE}scripts/**/*.{js,ts}`, series(processScripts));
   watch(`${PATH_TO_SOURCE}images/icons/**/*.svg`, series(createStack, reloadServer));
   watch(PATHS_TO_STATIC, series(reloadServer));
@@ -215,6 +215,10 @@ function reloadServer (done) {
 
 export function removeBuild (done) {
   rmSync(PATH_TO_DIST, {
+    force: true,
+    recursive: true,
+  });
+  rmSync(PATH_TO_CACHE, {
     force: true,
     recursive: true,
   });
