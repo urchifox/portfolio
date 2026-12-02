@@ -1,4 +1,5 @@
-import { companies, CompanyInfo } from "./companies";
+import type { CompanyInfo } from "./companies";
+import { companies } from "./companies";
 
 type WorkItem = {
   title: string;

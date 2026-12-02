@@ -6,6 +6,9 @@
     ],
     "htmlacademy/no-blocking-script": [
       false
+    ],
+    "no-surrounding-whitespace": [
+      false
     ]
   }
 }

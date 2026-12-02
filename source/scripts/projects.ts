@@ -1,13 +1,11 @@
 import {isHtmlInputElement, queryElement, queryElements} from './utils.js';
 import {projectType, projects} from '../data/projects.js';
 
-const isTypeNameKey = (key: string): key is keyof typeof projectType => {
-  return Object.keys(projectType).includes(key)
-}
+const isTypeNameKey = (key: string): key is keyof typeof projectType => Object.keys(projectType).includes(key)
 
 const init = () => {
   const root = document.querySelector<HTMLElement>('.projects__list');
-  if (!root) return;
+  if (!root) {return;}
 
   const filtrationButtons = queryElements('input[name="filter"]');
   const defaultFiltratonButton = queryElement<HTMLInputElement>('input#all[name="filter"]');
@@ -16,7 +14,7 @@ const init = () => {
   const cards = queryElements(".project-card");
 
   const onFilterClick = (evt: Event) => {
-    if (!isHtmlInputElement(evt.target)) return
+    if (!isHtmlInputElement(evt.target)) {return}
 
     root.scrollIntoView();
     const value = evt.target.value

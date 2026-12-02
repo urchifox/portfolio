@@ -2,7 +2,7 @@ import {isInTheMiddle, isScrolledToTop, isScrolledToBottom, queryElement, queryE
 
 const init = () => {
   const root = document.querySelector<HTMLElement>('.header');
-  if (!root) return;
+  if (!root) {return;}
 
   const button = queryElement<HTMLInputElement>('.header__menu-toggle', root);
   const progressBar = queryElement('.header__scroll-indicator', root);

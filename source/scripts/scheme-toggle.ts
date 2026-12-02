@@ -49,16 +49,16 @@ const setScheme = (
 
 const init = () => {
   const control = document.querySelector<HTMLInputElement>('.scheme-toggle__control');
-  if (!control) return;
+  if (!control) {return;}
 
   const lightStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=light]');
   const darkStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=dark]');
 
   const onControlClick = (evt: MouseEvent) => {
-    if (!isHtmlInputElement(evt.target)) return
-    const scheme = (evt.target.checked) ? 'dark' : 'light';
-    saveLocalScheme(scheme);
-    setScheme(scheme, lightStyles, darkStyles);
+    if (!isHtmlInputElement(evt.target)) {return;}
+    const nextScheme = evt.target.checked ? 'dark' : 'light';
+    saveLocalScheme(nextScheme);
+    setScheme(nextScheme, lightStyles, darkStyles);
   };
 
   const savedLocalScheme = getSavedLocalScheme();

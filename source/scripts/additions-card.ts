@@ -14,7 +14,7 @@ const onButtonClick = (
   evt: MouseEvent,
   summariesMap: Map<HTMLButtonElement, Array<HTMLElement>>,
 ) => {
-  if (!isHtmlButtonElement(evt.target)) return
+  if (!isHtmlButtonElement(evt.target)) {return}
   const text = evt.target.textContent;
   const isClosed = text === ButtonText.CLOSED;
 
@@ -29,10 +29,10 @@ const onButtonClick = (
 };
 
 const onSummaryClick = (evt: MouseEvent) => {
-  if (!isHtmlElement(evt.target)) return;
+  if (!isHtmlElement(evt.target)) {return;}
   const detailsElement = evt.target.parentElement;
   const contentElement = evt.target.nextElementSibling;
-  if (!isHtmlElement(contentElement) || !isHtmlDetailsElement(detailsElement)) return;
+  if (!isHtmlElement(contentElement) || !isHtmlDetailsElement(detailsElement)) {return;}
 
   // Chrome sometimes has a hiccup and gets stuck.
   // So we make sure to remove those classes manually,
@@ -64,13 +64,13 @@ const onSummaryClick = (evt: MouseEvent) => {
 
 const init = () => {
   const buttons = queryElements<HTMLButtonElement>('.additions-card__button');
-  if (buttons.length === 0) return;
+  if (buttons.length === 0) {return;}
 
   const summariesMap = new Map<HTMLButtonElement, Array<HTMLElement>>();
 
   for (const button of buttons) {
     const buttonParent = button.parentNode
-    if (!isHtmlElement(buttonParent)) continue;
+    if (!isHtmlElement(buttonParent)) {continue;}
     const connectedSummaries = queryElements('.additions-card__summary', buttonParent);
     summariesMap.set(button, [...connectedSummaries]);
   }
