@@ -1,9 +1,6 @@
-import { isHtmlInputElement, queryElement, queryElements } from "./utils";
+import { isHtmlInputElement, queryElements } from "./utils";
 
-const lightStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=light]');
-const darkStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=dark]');
 const darkSchemeMedia = matchMedia('(prefers-color-scheme: dark)');
-const control = queryElement<HTMLInputElement>('.scheme-toggle__control');
 const schemeName = {
   dark: "dark",
   light: "light",
@@ -33,27 +30,37 @@ const clearLocalScheme = () => {
   localStorage.removeItem('color-scheme-local');
 };
 
-const setScheme = (scheme: SchemeNameValue) => {
+const setScheme = (
+  scheme: SchemeNameValue,
+  lightStyles: HTMLLinkElement[],
+  darkStyles: HTMLLinkElement[],
+) => {
   const lightMedia = (scheme === 'light') ? 'all' : 'not all';
   const darkMedia = (scheme === 'dark') ? 'all' : 'not all';
 
-  [...lightStyles].forEach((link) => {
+  lightStyles.forEach((link) => {
     link.media = lightMedia;
   });
 
-  [...darkStyles].forEach((link) => {
+  darkStyles.forEach((link) => {
     link.media = darkMedia;
   });
 };
 
-const onControlClick = (evt: MouseEvent) => {
-  if (!isHtmlInputElement(evt.target)) return
-  const scheme = (evt.target.checked) ? 'dark' : 'light';
-  saveLocalScheme(scheme);
-  setScheme(scheme);
-};
-
 const init = () => {
+  const control = document.querySelector<HTMLInputElement>('.scheme-toggle__control');
+  if (!control) return;
+
+  const lightStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=light]');
+  const darkStyles = queryElements<HTMLLinkElement>('link[rel=stylesheet][media*=prefers-color-scheme][media*=dark]');
+
+  const onControlClick = (evt: MouseEvent) => {
+    if (!isHtmlInputElement(evt.target)) return
+    const scheme = (evt.target.checked) ? 'dark' : 'light';
+    saveLocalScheme(scheme);
+    setScheme(scheme, lightStyles, darkStyles);
+  };
+
   const savedLocalScheme = getSavedLocalScheme();
   const savedSystemScheme = getSavedSystemScheme();
   const currentSystemScheme = getSystemScheme();
@@ -67,7 +74,7 @@ const init = () => {
     savedLocalScheme as SchemeNameValue :
     currentSystemScheme
 
-  setScheme(scheme);
+  setScheme(scheme, lightStyles, darkStyles);
   control.checked = (savedLocalScheme ?? currentSystemScheme) === 'dark';
   control.addEventListener('click', onControlClick);
 };

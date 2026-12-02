@@ -10,19 +10,10 @@ const ContentClass = {
   COLLAPSING: 'additions-card__content--collapsing'
 } as const;
 
-const buttons = queryElements<HTMLButtonElement>('.additions-card__button');
-const summariesMap = new Map<HTMLButtonElement, Array<HTMLElement>>();
-
-for (const button of buttons) {
-  const buttonParent = button.parentNode
-  if (!isHtmlElement(buttonParent)) continue;
-  const connectedSummaries = queryElements('.additions-card__summary', buttonParent);
-  summariesMap.set(button, [...connectedSummaries]);
-}
-
-const summaries = [...summariesMap.values()].flat();
-
-const onButtonClick = (evt: MouseEvent) => {
+const onButtonClick = (
+  evt: MouseEvent,
+  summariesMap: Map<HTMLButtonElement, Array<HTMLElement>>,
+) => {
   if (!isHtmlButtonElement(evt.target)) return
   const text = evt.target.textContent;
   const isClosed = text === ButtonText.CLOSED;
@@ -72,7 +63,21 @@ const onSummaryClick = (evt: MouseEvent) => {
 };
 
 const init = () => {
-  buttons.forEach((button) => button.addEventListener('click', onButtonClick));
+  const buttons = queryElements<HTMLButtonElement>('.additions-card__button');
+  if (buttons.length === 0) return;
+
+  const summariesMap = new Map<HTMLButtonElement, Array<HTMLElement>>();
+
+  for (const button of buttons) {
+    const buttonParent = button.parentNode
+    if (!isHtmlElement(buttonParent)) continue;
+    const connectedSummaries = queryElements('.additions-card__summary', buttonParent);
+    summariesMap.set(button, [...connectedSummaries]);
+  }
+
+  const summaries = [...summariesMap.values()].flat();
+
+  buttons.forEach((button) => button.addEventListener('click', (evt) => onButtonClick(evt, summariesMap)));
   summaries.forEach((summary) => summary.addEventListener('click', onSummaryClick));
 };
 

@@ -3,15 +3,14 @@ import { isHtmlDialogElement, isHtmlElement, queryElement, queryElements } from 
 const dialogPolyfillURL = 'https://esm.run/dialog-polyfill';
 const isBrowserNotSupportDialog = window.HTMLDialogElement === undefined;
 
-const controls = queryElements('[data-modal-id]');
-const modalsMap = new Map();
-
-const onControlClick = (evt: MouseEvent) => {
+const onControlClick = (evt: MouseEvent, modalsMap: Map<Element, HTMLElement>) => {
   if (!isHtmlElement(evt.target)) return;
   const control = evt.target.closest('[data-modal-id]');
+  if (!control) return;
   const modal = modalsMap.get(control);
+  if (!modal) return;
   evt.preventDefault();
-  modal.showModal();
+  if (isHtmlDialogElement(modal)) modal.showModal();
 };
 
 const onCloseClick = (evt: MouseEvent) => {
@@ -49,10 +48,15 @@ const init = () => {
     });
   }
 
+  const controls = queryElements('[data-modal-id]');
+  if (controls.length === 0) return;
+
+  const modalsMap = new Map<Element, HTMLElement>();
+
   controls.forEach((control) => {
     const modal = queryElement(`#${control.dataset.modalId}`);
     modalsMap.set(control, modal);
-    control.addEventListener('click', onControlClick);
+    control.addEventListener('click', (evt) => onControlClick(evt, modalsMap));
     queryElement('.modal__picture', modal).addEventListener('load', onImgLoaded);
     modal.addEventListener('click', onBackdropClick);
     queryElement('.modal__button', modal).addEventListener('click', onCloseClick);
