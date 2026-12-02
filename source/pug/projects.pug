@@ -23,9 +23,9 @@ section#projects(class="main__section section container")
                   span(class="visually-hidden")= tool.text
             div(class="project-card__buttons-wrapper")
               a(class="project-card__button button button--icon-github" href=project.github)
-                span(class="visually-hidden") Project on GitHub
+                span(class="visually-hidden")= `${project.name} on GitHub`
               a(class="project-card__button button button--icon-external-link" href=project.webpage)
-                span(class="visually-hidden") Live demo
+                span(class="visually-hidden")= `${project.name}: live demo`
             div(class="project-card__slider")
               for image in project.images
                   picture
