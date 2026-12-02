@@ -20,9 +20,9 @@ const init = () => {
 
     root.scrollIntoView();
     const value = evt.target.value
-    cards.forEach(card =>
-      card.classList.toggle("visually-hidden", value !== "all" && card.dataset.type !== value)
-    )
+    cards.forEach((card) => {
+      card.hidden = value !== "all" && card.dataset.type !== value;
+    });
   };
 
   const onLinkClick = () => {
