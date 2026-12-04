@@ -1,4 +1,5 @@
-import { Stack, stackName } from "./stack";
+import type { Stack } from "./stack";
+import { stackName } from "./stack";
 
 type Skill = {
   text: string;

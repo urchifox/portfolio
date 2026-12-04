@@ -8,6 +8,10 @@
 
   box-shadow: $shadow-standard;
 
+  &[hidden] {
+    display: none;
+  }
+
   @media #{$on-small} {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(6, auto);

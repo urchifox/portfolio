@@ -23,9 +23,9 @@ section#projects(class="main__section section container")
                   span(class="visually-hidden")= tool.text
             div(class="project-card__buttons-wrapper")
               a(class="project-card__button button button--icon-github" href=project.github)
-                span(class="visually-hidden") Project on GitHub
+                span(class="visually-hidden")= `${project.name} on GitHub`
               a(class="project-card__button button button--icon-external-link" href=project.webpage)
-                span(class="visually-hidden") Live demo
+                span(class="visually-hidden")= `${project.name}: live demo`
             div(class="project-card__slider")
               for image in project.images
                   picture
@@ -38,10 +38,10 @@ section#projects(class="main__section section container")
                     source(type="image/webp",
                       srcset=`./images/cover-${image}-small@1x.webp 1x, ./images/cover-${image}-small@2x.webp 2x`,
                       width="689" height="387")
-                    source(type="image/jpg", media="(min-width: 1200px)",
+                    source(type="image/jpeg", media="(min-width: 1200px)",
                       srcset=`./images/cover-${image}-large@1x.jpg 1x, ./images/cover-${image}-large@2x.jpg 2x`,
                       width="441" height="248")
-                    source(type="image/jpg", media="(min-width: 760px)",
+                    source(type="image/jpeg", media="(min-width: 760px)",
                       srcset=`./images/cover-${image}-medium@1x.jpg 1x, ./images/cover-${image}-medium@2x.jpg 2x`,
                       width="1096" height="616")
                     img(class="project-card__picture", loading="lazy",

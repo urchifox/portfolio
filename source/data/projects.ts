@@ -1,4 +1,5 @@
-import { Stack, stackName } from "./stack";
+import type { Stack } from "./stack";
+import { stackName } from "./stack";
 
 export const projectType = {
   diploma: "Diploma project",
@@ -24,10 +25,10 @@ export const projects: Array<Project> = [
     name: "Portfolio",
     type: "personal",
     description: `Self-directed portfolio site: wrote the spec, designed three responsive breakpoints in Figma, and built the implementation according to the HTML Academy code guide.
-    <br/>Highlights:
-    <br/>- light/dark theme switching adapted from Vadim Makeev's approach;
-    <br/>- fluid typography and spacing with rem-based units;
-    <br/>- accessible patterns with native <code>details</code> and <code>dialog</code>.`,
+    <br>Highlights:
+    <br>- light/dark theme switching adapted from Vadim Makeev's approach;
+    <br>- fluid typography and spacing with rem-based units;
+    <br>- accessible patterns with native <code>details</code> and <code>dialog</code>.`,
     tools: [stackName.pug, stackName.sass, stackName.ts, stackName.bem],
     github: "https://github.com/urchifox/portfolio",
     webpage: "https://urchifox.github.io/portfolio/",
@@ -58,7 +59,7 @@ export const projects: Array<Project> = [
     name: "Sliding Lines",
     type: "personal",
     description: `The sliding puzzle game built with React to deepen component and state management skills. Styled with Emotion (CSS-in-JS) and animated state transitions.
-    <br/>Implemented custom level generation that ramps difficulty to keep players engaged.`,
+    <br>Implemented custom level generation that ramps difficulty to keep players engaged.`,
     tools: [stackName.ts, stackName.react, stackName.redux, stackName.vitest, stackName.sass],
     github: 'https://github.com/urchifox/sliding-lines',
     webpage: 'https://urchifox.github.io/sliding-lines/',
@@ -69,10 +70,10 @@ export const projects: Array<Project> = [
     name: "Check feature support",
     type: "personal",
     description: `Browser tool born from production work on Samsung Internet and other mobile browsers with unclear CSS support data.
-    <br/>Features:
-    <br/>- dual checks via <code>CSS.supports</code> and <code>@supports</code> with color-coded output;
-    <br/>- dedicated checks for units and custom properties;
-    <br/>- minimal UI for instant property testing.`,
+    <br>Features:
+    <br>- dual checks via <code>CSS.supports</code> and <code>@supports</code> with color-coded output;
+    <br>- dedicated checks for units and custom properties;
+    <br>- minimal UI for instant property testing.`,
     tools: [stackName.html, stackName.sass, stackName.ts, stackName.bem],
     github: "https://github.com/urchifox/check-feature-support",
     webpage: "https://urchifox.github.io/check-feature-support/",
@@ -83,8 +84,8 @@ export const projects: Array<Project> = [
     name: "Cat Energy",
     type: "diploma",
     description: `Pixel-perfect adaptive diploma: landing, catalog, and order form across three breakpoints. Content stays stable under image swaps, text overflow, and layout stress.
-    <br/>Notable work: progressive mobile menu (in-flow without JS, interactive with JS) and a hero background that scales without exposing cropped edges.
-    <br/>Graduated with a perfect score on the first attempt.`,
+    <br>Notable work: progressive mobile menu (in-flow without JS, interactive with JS) and a hero background that scales without exposing cropped edges.
+    <br>Graduated with a perfect score on the first attempt.`,
     tools: [stackName.html, stackName.sass, stackName.js, stackName.bem],
     github: "https://github.com/urchifox/cat-energy",
     webpage: "https://urchifox.github.io/cat-energy/",
@@ -95,8 +96,8 @@ export const projects: Array<Project> = [
     name: "Grafit Academy",
     type: "personal",
     description: `Two-page training project: landing and product catalog pages.
-    <br/>Key features: adaptive catalog grids, a native slider (no library), dynamic rendering, filtering and sorting, noUiSlider integration, Local Storage for cart and favorites, and synced state across catalog, modal, and cart.
-    <br/>Later migrated to Sass and an automated build - first experience refactoring toward a production setup.`,
+    <br>Key features: adaptive catalog grids, a native slider (no library), dynamic rendering, filtering and sorting, noUiSlider integration, Local Storage for cart and favorites, and synced state across catalog, modal, and cart.
+    <br>Later migrated to Sass and an automated build - first experience refactoring toward a production setup.`,
     tools: [stackName.html, stackName.css, stackName.js, stackName.bem],
     github: "https://github.com/urchifox/grafit-academy",
     webpage: "https://urchifox.github.io/grafit-academy/",
@@ -127,7 +128,7 @@ export const projects: Array<Project> = [
     name: "Big Trip",
     type: "diploma",
     description: `MVP-architecture SPA in OOP JavaScript. Split provided markup into components rendered via template strings; HTML holds only mount points. Full CRUD over REST API with <code>he</code>, <code>flatpickr</code>, and <code>dayjs</code>.
-    <br/>Graduated with a perfect score on the second attempt.`,
+    <br>Graduated with a perfect score on the second attempt.`,
     tools: [stackName.js],
     github: "https://github.com/urchifox/big-trip",
     webpage: "https://urchifox.github.io/big-trip/",
@@ -138,7 +139,7 @@ export const projects: Array<Project> = [
     name: "Kekstagram",
     type: "diploma",
     description: `Feed SPA that loads posts from an API, renders with sorting, and surfaces connection errors to the user. Centralized DOM query exports in a dedicated module.
-    <br/>Graduated with a perfect score on the second attempt.`,
+    <br>Graduated with a perfect score on the second attempt.`,
     tools: [stackName.js],
     github: "https://github.com/urchifox/kekstagram",
     webpage: "https://urchifox.github.io/kekstagram/",
