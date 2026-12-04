@@ -1,8 +1,6 @@
-# CV & Porfolio
+# CV & Portfolio
 
 ## About the project
-
-*Under active development*
 
 This is a fully independent portfolio project created to supplement my resume and gather information about my experience in one place. For this project I wrote the technical specification and created a Figma mockup for three site states across different screen sizes.
 
@@ -36,7 +34,7 @@ Each folder has a `README.md` file with a more detailed description of how to wo
 ```shell
 ├── .github/                      # Special folder for GitHub
 │   └── workflows/                # Automation for GitHub Actions
-│       ├── check.yml             # Runs linters on GitHub
+│       ├── check.yml             # Builds the project, then runs linters and the TypeScript check
 │       └── gh-pages.yml          # Publishes the project and creates a project link
 ├── raw/                          # Folder for raw files (ignored by git)
 │   └── images/                   # Folder for original images
@@ -46,31 +44,54 @@ Each folder has a `README.md` file with a more detailed description of how to wo
 │   ├── fonts/                    # Folder for fonts
 │   ├── images/                   # Folder for optimized images
 │   │   └── icons/                # Folder for optimized SVG icons converted into a sprite (stack)
-│   ├── scripts/                  # Scripts
-│   │   └── index.js              # Main script
+│   ├── pug/                      # Pug templates compiled into the page
+│   │   ├── index.pug             # Page entry
+│   │   ├── head.pug              # Document head
+│   │   └── body.pug              # Page body and section includes
+│   ├── data/                     # TypeScript content passed into the templates
+│   │   ├── sections.ts           # Section list
+│   │   ├── projects.ts           # Project cards
+│   │   └── skills.ts             # Skills
+│   ├── scripts/                  # Browser TypeScript, bundled from the entry file
+│   │   ├── index.ts              # Entry script
+│   │   ├── scheme-toggle.ts      # Theme switching
+│   │   ├── modal.ts              # Dialogs
+│   │   ├── projects.ts           # Project filters
+│   │   ├── header.ts             # Header behavior
+│   │   ├── additions-card.ts     # Additions cards
+│   │   └── utils.ts              # Shared helpers
 │   ├── styles/                   # Folder for Sass preprocessor files
 │   │   ├── blocks/               # BEM block styles
 │   │   │   └── header.scss       # Styles for a specific BEM block
-│   │   ├── global                # Files for connecting library styles from the folder
+│   │   ├── global/               # Shared style partials
 │   │   │   ├── fonts.scss        # Connecting fonts to the project
+│   │   │   ├── variables.scss    # Variables for the whole project
+│   │   │   ├── mixins.scss       # Mixins
+│   │   │   ├── functions.scss    # Sass functions
 │   │   │   ├── global.scss       # Global styles that apply to the whole project
-│   │   │   └── variables.scss    # Variables for the whole project
-│   │   └── styles.scss           # Main stylesheet with imports of all others
-│   ├── vendor                    # Folder for third-party libraries
-│   └── index.html                # HTML file for the main page
+│   │   │   └── helpers.scss      # Helper classes
+│   │   ├── light-scheme.scss     # Light color scheme
+│   │   ├── dark-scheme.scss      # Dark color scheme
+│   │   └── styles.scss           # Main stylesheet with imports of block and global partials
+│   ├── vendor/                   # Folder for third-party libraries
+│   ├── 404.html                  # Not-found page
+│   └── manifest.webmanifest      # Web app manifest
 ├── .editorconfig                 # Text file formatting settings
 ├── .eslintrc                     # Rules for eslint
+├── .gitattributes                # Git attribute settings
 ├── .gitignore                    # Git ignore settings
 ├── .linthtmlrc                   # Rules for linthtml
 ├── .stylelintrc                  # Rules for stylelint
 ├── gulpfile.js                   # Gulp automation
 ├── package.json                  # Project dependencies, scripts, and settings
 ├── package-lock.json             # Project dependencies
+├── svgo.config.js                # SVGO settings for vector optimization
+├── tsconfig.json                 # TypeScript settings for scripts and data
 └── README.md                     # Documentation
 ```
 ## About the build
 
-The build runs on gulp version 4.
+The build runs on gulp version 4. Markup is written in Pug, page content in TypeScript under `source/data/`, and browser scripts in TypeScript. Gulp compiles the templates and bundles the scripts with esbuild.
 
 ### Main commands
 
@@ -86,7 +107,9 @@ The build runs on gulp version 4.
   - `npm run lint:html` — checks markup against linthtml rules
   - `npm run lint:bem` — checks correct BEM usage in markup
   - `npm run lint:styles` — checks the project against stylelint
-  - `npm run lint:scripts` — checks scripts against eslint rules
+  - `npm run lint:scripts` — checks JavaScript and TypeScript against eslint rules
+- `npm run ts` — type-checks `source/scripts` and `source/data`
+- `npm run check` — builds for production, runs all linters, then type-checks (this is what GitHub Actions runs)
 - `npm run optimize` — runs all image optimizations (takes a long time):
   - `npm run optimize:raster` — optimizes raster images from `raw/images/` into `source/images/`
   - `npm run optimize:vector` — optimizes vector images from `raw/images/` into `source/images/`
