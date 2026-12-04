@@ -1,1 +1,0 @@
-var t={websovet:{name:"Websovet",link:"https://websovet.ru/gamedev",description:"browser games studio"},grafit:{name:"Grafit",link:"https://www.grafitart.com/",description:"game art outsourcing studio"}};export{t as companies};

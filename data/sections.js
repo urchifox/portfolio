@@ -1,1 +1,0 @@
-var t=[{name:"about",text:"About"},{name:"skills",text:"Stack"},{name:"work",text:"Experience"},{name:"projects",text:"Projects"},{name:"learning",text:"Education"},{name:"additions",text:"Beyond code"}];export{t as sections};
