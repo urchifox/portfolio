@@ -20,6 +20,10 @@ export const stackName: Record<string, Stack> = {
     name: "sass",
     text: "Sass",
   },
+  tailwind: {
+    name: "tailwind",
+    text: "Tailwind",
+  },
   js: {
     name: "javascript",
     text: "JavaScript",

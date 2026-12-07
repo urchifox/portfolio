@@ -15,10 +15,11 @@ export const skills: Array<Skill> = [
     ],
   },
   {
-    text: "Build adaptive responsive interfaces, use flex and grid layouts, optimize style systems with custom properties and variables, work with CSS Modules and CSS-in-JS",
+    text: "Build adaptive responsive interfaces, use flex and grid layouts, optimize style systems with custom properties and variables, work with CSS Modules, CSS-in-JS and Tailwind",
     items: [
       stackName.css,
       stackName.sass,
+      stackName.tailwind,
     ],
   },
   {
