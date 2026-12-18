@@ -39,7 +39,7 @@ export const projects: Array<Project> = [
     name: "Meeting room booking",
     type: "personal",
     description: `A single-page app for booking one meeting room: pick a day, see that day's slots, and add, edit, or delete a booking from a modal. Booking rules (working hours 09:00–18:00, duration from 30 minutes to 2 hours, no past slots, no overlap) live in pure domain functions that do not import React or Redux. A mocked server adapter stores bookings in memory and returns status-style results, and the page reads state only through selectors.`,
-    tools: [stackName.ts, stackName.react, stackName.redux, stackName.vitest, stackName.tailwind, ],
+    tools: [stackName.ts, stackName.react, stackName.redux, stackName.vitest, stackName.playwright, stackName.tailwind],
     github: "https://github.com/urchifox/meeting-room-booking",
     webpage: "https://urchifox.github.io/meeting-room-booking/",
     images: ["meeting-room-booking"],
