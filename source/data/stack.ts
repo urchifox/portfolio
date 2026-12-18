@@ -48,6 +48,10 @@ export const stackName: Record<string, Stack> = {
     name: "vitest",
     text: "Vitest",
   },
+  playwright: {
+    name: "playwright",
+    text: "Playwright",
+  },
   bem: {
     name: "bem",
     text: "BEM",

@@ -38,9 +38,10 @@ export const skills: Array<Skill> = [
     ],
   },
   {
-    text: "Use Clean Architecture principles to write test-covered code using Vitest",
+    text: "Use Clean Architecture principles to write test-covered code with Vitest unit tests and Playwright end-to-end coverage of user flows",
     items: [
       stackName.vitest,
+      stackName.playwright,
     ],
   },
   {
