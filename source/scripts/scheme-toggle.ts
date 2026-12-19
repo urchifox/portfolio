@@ -61,7 +61,6 @@ const init = () => {
     setScheme(nextScheme, lightStyles, darkStyles);
   };
 
-  const savedLocalScheme = getSavedLocalScheme();
   const savedSystemScheme = getSavedSystemScheme();
   const currentSystemScheme = getSystemScheme();
 
@@ -69,6 +68,8 @@ const init = () => {
     saveSystemScheme(currentSystemScheme);
     clearLocalScheme();
   }
+
+  const savedLocalScheme = getSavedLocalScheme();
 
   const scheme = savedLocalScheme !==null && Object.keys(schemeName).includes(savedLocalScheme) ?
     savedLocalScheme as SchemeNameValue :
