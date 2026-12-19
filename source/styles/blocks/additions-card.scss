@@ -32,9 +32,9 @@
 
   font-family: $font-family-accent;
   font-size: $font-size-4;
-  font-weight: $font-weight-black;
+  font-weight: $font-weight-bold;
   text-align: center;
-  color: var(--color-text-basic);
+  color: var(--color-text-secondary);
   word-break: break-word;
 }
 
@@ -52,7 +52,7 @@
   text-align: center;
   text-decoration: underline dashed;
   text-underline-offset: $font-size-xxs;
-  color: var(--color-background-basic);
+  color: var(--color-text-secondary);
   word-break: break-word;
 
   background-color: transparent;
