@@ -1,0 +1,94 @@
+.stack-icon {
+  margin-top: 0;
+  margin-bottom: 0;
+
+  width: $font-size-4;
+  height: $font-size-4;
+  box-sizing: content-box;
+
+  background-image: var(--icon-url);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-origin: content-box;
+  background-size: contain;
+  background-color: light-dark(transparent, var(--color-text-basic));
+  padding: calc($font-size-xxs / 2);
+  border-radius: calc($font-size-xxs / 2);
+
+  &--small {
+    width: $font-size-3;
+    height: $font-size-3;
+  }
+
+  &--html {
+    --icon-url: url("./../../images/icons/stack.svg#html");
+  }
+
+  &--pug {
+    --icon-url: url("./../../images/icons/stack.svg#pug");
+  }
+
+  &--css {
+    --icon-url: url("./../../images/icons/stack.svg#css");
+  }
+
+  &--sass {
+    --icon-url: url("./../../images/icons/stack.svg#sass");
+  }
+
+  &--tailwind {
+    --icon-url: url("./../../images/icons/stack.svg#tailwind");
+  }
+
+  &--javascript {
+    --icon-url: url("./../../images/icons/stack.svg#javascript");
+  }
+
+  &--typescript {
+    --icon-url: url("./../../images/icons/stack.svg#typescript");
+  }
+
+  &--react {
+    --icon-url: url("./../../images/icons/stack.svg#react");
+  }
+
+  &--redux {
+    --icon-url: url("./../../images/icons/stack.svg#redux");
+  }
+
+  &--jquery {
+    --icon-url: url("./../../images/icons/stack.svg#jquery");
+  }
+
+  &--vitest {
+    --icon-url: url("./../../images/icons/stack.svg#vitest");
+  }
+
+  &--playwright {
+    --icon-url: url("./../../images/icons/stack.svg#playwright");
+  }
+
+  &--git {
+    --icon-url: url("./../../images/icons/stack.svg#git");
+  }
+
+  &--github {
+    --icon-url: url("./../../images/icons/stack.svg#github");
+  }
+
+  &--bem {
+    --icon-url: url("./../../images/icons/stack.svg#bem");
+  }
+
+  &--vite {
+    --icon-url: url("./../../images/icons/stack.svg#vite");
+  }
+
+  &--gulp {
+    --icon-url: url("./../../images/icons/stack.svg#gulp");
+  }
+
+  &--webpack {
+    --icon-url: url("./../../images/icons/stack.svg#webpack");
+  }
+}
