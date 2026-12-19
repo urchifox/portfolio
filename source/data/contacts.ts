@@ -23,6 +23,6 @@ export const contacts: Array<Contact> = [
   {
     name: "gmail",
     text: "Send an email",
-    link: "mailto:uchifox@gmail.com",
+    link: "mailto:urchifox@gmail.com",
   },
 ];
