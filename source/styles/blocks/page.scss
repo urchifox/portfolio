@@ -1,18 +1,6 @@
 .page {
   scroll-padding-top: calc($font-size-4 + var(--header-height));
   scroll-behavior: smooth;
-
-  @media #{$on-small} {
-    font-size: 13px;
-  }
-
-  @media #{$on-medium} {
-    font-size: 16px;
-  }
-
-  @media #{$on-large} {
-    font-size: 18px;
-  }
 }
 
 .page__body {

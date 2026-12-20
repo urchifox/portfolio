@@ -1,16 +1,19 @@
 :root {
-  --color-background-basic: hsl(255, 100%, 98%);
-  --color-background-secondary: hsl(225, 44%, 82%);
-  --color-background-accent: hsl(225, 26%, 59%);
+  --color-background-basic: hsl(250, 60%, 98%);
+  --color-background-secondary: hsl(232, 55%, 91%);
+  --color-background-accent: hsl(242, 28%, 54%);
 
-  --color-text-basic: hsl(255, 25%, 40%);
-  --color-text-secondary: hsl(225, 30%, 60%);
-  --color-text-accent: hsl(275, 40%, 65%);
+  --color-text-basic: hsl(238, 28%, 36%);
+  --color-text-secondary: hsl(228, 25%, 44%);
+  --color-text-accent: hsl(268, 45%, 50%);
 
-  --color-interactive-basic: hsl(275, 70%, 55%);
-  --color-interactive-secondary: hsl(275, 80%, 60%);
-  --color-interactive-accent: hsl(275, 100%, 80%);
-  --color-interactive-disabled: hsl(225, 26%, 70%);
+  --color-interactive-basic: hsl(270, 50%, 48%);
+  --color-interactive-secondary: hsl(278, 52%, 42%);
+  --color-interactive-accent: hsl(288, 55%, 36%);
+  --color-interactive-disabled: hsl(230, 12%, 58%);
+
+  --color-interactive-on-accent-secondary: hsl(232, 70%, 91%);
+  --color-interactive-on-accent-accent: hsl(280, 60%, 90%);
 
   color-scheme: light;
 }

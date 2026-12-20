@@ -19,7 +19,7 @@ section#projects(class="main__section section container")
             p(class="project-card__text")!= project.description
             ul(class="project-card__stack-list")
               each tool in project.tools
-                li(class=`project-card__stack-item project-card__stack-item--icon-${tool.name}`)
+                li(class=`project-card__stack-item stack-icon stack-icon--small stack-icon--${tool.name}`)
                   span(class="visually-hidden")= tool.text
             div(class="project-card__buttons-wrapper")
               a(class="project-card__button button button--icon-github" href=project.github)

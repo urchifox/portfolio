@@ -20,4 +20,12 @@
 
 .footer__contacts-link {
   --icon-color: var(--color-background-basic);
+
+  &:hover {
+    --icon-color: var(--color-interactive-on-accent-secondary);
+  }
+
+  &:active {
+    --icon-color: var(--color-interactive-on-accent-accent);
+  }
 }

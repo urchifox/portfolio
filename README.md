@@ -45,36 +45,14 @@ Each folder has a `README.md` file with a more detailed description of how to wo
 │   ├── images/                   # Folder for optimized images
 │   │   └── icons/                # Folder for optimized SVG icons converted into a sprite (stack)
 │   ├── pug/                      # Pug templates compiled into the page
-│   │   ├── index.pug             # Page entry
-│   │   ├── head.pug              # Document head
-│   │   └── body.pug              # Page body and section includes
 │   ├── data/                     # TypeScript content passed into the templates
-│   │   ├── sections.ts           # Section list
-│   │   ├── projects.ts           # Project cards
-│   │   └── skills.ts             # Skills
 │   ├── scripts/                  # Browser TypeScript, bundled from the entry file
-│   │   ├── index.ts              # Entry script
-│   │   ├── scheme-toggle.ts      # Theme switching
-│   │   ├── modal.ts              # Dialogs
-│   │   ├── projects.ts           # Project filters
-│   │   ├── header.ts             # Header behavior
-│   │   ├── additions-card.ts     # Additions cards
-│   │   └── utils.ts              # Shared helpers
 │   ├── styles/                   # Folder for Sass preprocessor files
 │   │   ├── blocks/               # BEM block styles
-│   │   │   └── header.scss       # Styles for a specific BEM block
-│   │   ├── global/               # Shared style partials
-│   │   │   ├── fonts.scss        # Connecting fonts to the project
-│   │   │   ├── variables.scss    # Variables for the whole project
-│   │   │   ├── mixins.scss       # Mixins
-│   │   │   ├── functions.scss    # Sass functions
-│   │   │   ├── global.scss       # Global styles that apply to the whole project
-│   │   │   └── helpers.scss      # Helper classes
-│   │   ├── light-scheme.scss     # Light color scheme
-│   │   ├── dark-scheme.scss      # Dark color scheme
-│   │   └── styles.scss           # Main stylesheet with imports of block and global partials
+│   │   └── global/               # Shared style partials
 │   ├── vendor/                   # Folder for third-party libraries
 │   ├── 404.html                  # Not-found page
+│   ├── favicon.ico               # Favicon
 │   └── manifest.webmanifest      # Web app manifest
 ├── .editorconfig                 # Text file formatting settings
 ├── .eslintrc                     # Rules for eslint

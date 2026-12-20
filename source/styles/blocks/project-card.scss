@@ -96,61 +96,6 @@
   }
 }
 
-.project-card__stack-item {
-  width: $font-size-3;
-  height: $font-size-3;
-
-  background-image: var(--icon-url);
-
-  &--icon-html {
-    --icon-url: url("./../../images/icons/stack.svg#html");
-  }
-
-  &--icon-pug {
-    --icon-url: url("./../../images/icons/stack.svg#pug");
-  }
-
-  &--icon-css {
-    --icon-url: url("./../../images/icons/stack.svg#css");
-  }
-
-  &--icon-sass {
-    --icon-url: url("./../../images/icons/stack.svg#sass");
-  }
-
-  &--icon-tailwind {
-    --icon-url: url("./../../images/icons/stack.svg#tailwind");
-  }
-
-  &--icon-javascript {
-    --icon-url: url("./../../images/icons/stack.svg#javascript");
-  }
-
-  &--icon-typescript {
-    --icon-url: url("./../../images/icons/stack.svg#typescript");
-  }
-
-  &--icon-react {
-    --icon-url: url("./../../images/icons/stack.svg#react");
-  }
-
-  &--icon-redux {
-    --icon-url: url("./../../images/icons/stack.svg#redux");
-  }
-
-  &--icon-vitest {
-    --icon-url: url("./../../images/icons/stack.svg#vitest");
-  }
-
-  &--icon-playwright {
-    --icon-url: url("./../../images/icons/stack.svg#playwright");
-  }
-
-  &--icon-bem {
-    --icon-url: url("./../../images/icons/stack.svg#bem");
-  }
-}
-
 .project-card__buttons-wrapper {
   display: flex;
   gap: $font-size-1;
